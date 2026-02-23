@@ -1,0 +1,108 @@
+---
+import '../styles/global.css'
+
+const { title = 'Central Oregon Creative', description = 'Unlimited creative, marketing & design services for Central Oregon businesses at a fixed monthly price.' } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title} | Central Oregon Creative</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body class="font-sans text-gray-800 bg-white">
+
+    <!-- NAV -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+        <a href="/" class="text-xl font-bold text-gray-900 tracking-tight">
+          Central Oregon Creative
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="/" class="hover:text-orange-500 transition-colors">Home</a>
+          <a href="/plans" class="hover:text-orange-500 transition-colors">Plans</a>
+          <a href="/services" class="hover:text-orange-500 transition-colors">Services</a>
+          <a href="/gallery" class="hover:text-orange-500 transition-colors">Gallery</a>
+          <a href="/faq" class="hover:text-orange-500 transition-colors">FAQ</a>
+          <a href="/insights" class="hover:text-orange-500 transition-colors">Insights</a>
+          <a href="/contact" class="hover:text-orange-500 transition-colors">Contact</a>
+          <a href="https://centraloregoncreative.manyrequests.io/" target="_blank" class="bg-orange-500 text-white px-4 py-2 rounded-full hover:bg-orange-600 transition-colors">Client Portal</a>
+        </nav>
+
+        <!-- Mobile menu button -->
+        <button id="menu-toggle" class="md:hidden text-gray-700">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 flex flex-col gap-3 text-sm font-medium">
+        <a href="/" class="hover:text-orange-500">Home</a>
+        <a href="/plans" class="hover:text-orange-500">Plans</a>
+        <a href="/services" class="hover:text-orange-500">Services</a>
+        <a href="/gallery" class="hover:text-orange-500">Gallery</a>
+        <a href="/faq" class="hover:text-orange-500">FAQ</a>
+        <a href="/insights" class="hover:text-orange-500">Insights</a>
+        <a href="/contact" class="hover:text-orange-500">Contact</a>
+        <a href="https://centraloregoncreative.manyrequests.io/" target="_blank" class="bg-orange-500 text-white px-4 py-2 rounded-full text-center hover:bg-orange-600">Client Portal</a>
+      </div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <main>
+      <slot />
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-300 py-12 mt-20">
+      <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-white font-bold text-lg mb-3">Central Oregon Creative</h3>
+          <p class="text-sm leading-relaxed">Unlimited creative, marketing & design services for Central Oregon businesses at a fixed monthly price.</p>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/plans" class="hover:text-orange-400 transition-colors">Plans</a></li>
+            <li><a href="/services" class="hover:text-orange-400 transition-colors">Services</a></li>
+            <li><a href="/gallery" class="hover:text-orange-400 transition-colors">Gallery</a></li>
+            <li><a href="/faq" class="hover:text-orange-400 transition-colors">FAQ</a></li>
+            <li><a href="/insights" class="hover:text-orange-400 transition-colors">Insights</a></li>
+            <li><a href="/contact" class="hover:text-orange-400 transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-3">Follow Us</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://www.facebook.com/centraloregoncreative" target="_blank" class="hover:text-orange-400 transition-colors">Facebook</a></li>
+            <li><a href="https://x.com/centralorcreate" target="_blank" class="hover:text-orange-400 transition-colors">X (Twitter)</a></li>
+            <li><a href="https://www.linkedin.com/company/central-oregon-creative" target="_blank" class="hover:text-orange-400 transition-colors">LinkedIn</a></li>
+            <li><a href="https://www.yelp.com/biz/central-oregon-creative-bend" target="_blank" class="hover:text-orange-400 transition-colors">Yelp</a></li>
+          </ul>
+          <p class="text-sm mt-4">Serving Bend, Redmond, Sisters, Madras, Sunriver & all of Central Oregon.</p>
+        </div>
+      </div>
+      <div class="max-w-6xl mx-auto px-4 mt-8 pt-8 border-t border-gray-700 text-sm text-center text-gray-500">
+        © 2025 Central Oregon Creative. All rights reserved.
+      </div>
+    </footer>
+
+    <!-- Mobile menu toggle script -->
+    <script>
+      const toggle = document.getElementById('menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      toggle?.addEventListener('click', () => {
+        menu?.classList.toggle('hidden');
+      });
+    </script>
+
+  </body>
+</html>

@@ -1,0 +1,118 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const allInclusive = [
+  {
+    name: 'Creative Team Basic',
+    price: '$800',
+    period: '/mo',
+    description: 'Perfect for small businesses needing consistent creative support.',
+    features: ['All creative & marketing services included', 'One active request at a time', 'Unlimited revisions', 'Average 2-3 day delivery', 'Cancel anytime', 'Client portal access'],
+    cta: 'Get Started',
+    highlight: false,
+  },
+  {
+    name: 'Creative Team Plus',
+    price: '$2,200',
+    period: '/mo',
+    description: 'For growing businesses that need more volume and faster turnaround.',
+    features: ['All creative & marketing services included', 'Two active requests at a time', 'Unlimited revisions', 'Average 1-2 day delivery', 'Cancel anytime', 'Client portal access', 'Priority support'],
+    cta: 'Get Started',
+    highlight: true,
+  },
+  {
+    name: 'Creative Team Pro',
+    price: '$4,800',
+    period: '/mo',
+    description: 'For businesses that need a full creative team on demand.',
+    features: ['All creative & marketing services included', 'Unlimited active requests', 'Unlimited revisions', 'Same day delivery on most requests', 'Cancel anytime', 'Client portal access', 'Priority support', 'Dedicated account manager'],
+    cta: 'Get Started',
+    highlight: false,
+  },
+];
+
+const singleService = [
+  { name: 'Analytics & Reporting', price: '$150/mo', desc: 'Monthly analytics review and reporting for your website and campaigns.' },
+  { name: 'Local SEO', price: '$500/mo', desc: 'Ongoing local SEO management to help Central Oregon customers find you.' },
+  { name: 'Social Media', price: '$750/mo', desc: 'Full social media management including content, scheduling, and reporting.' },
+  { name: 'Website Design', price: '$3,600 one-time', desc: 'Custom website design and build. Yours to keep forever.' },
+  { name: 'Website Hosting', price: '$50/mo', desc: 'Reliable, managed hosting for your website.' },
+  { name: 'Website Management', price: '$250/mo', desc: 'Ongoing WordPress updates, backups, security, and content changes.' },
+];
+---
+
+<Layout title="Plans" description="Flexible subscription plans for Central Oregon businesses. All-inclusive creative team plans starting at $800/mo, plus single-service plans.">
+
+  <!-- HERO -->
+  <section class="bg-gradient-to-br from-gray-900 to-gray-800 text-white py-20 px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Simple, Transparent Pricing</h1>
+      <p class="text-gray-300 text-lg">Subscription-based plans with no hidden fees. Cancel anytime.</p>
+    </div>
+  </section>
+
+  <!-- ALL INCLUSIVE -->
+  <section class="py-20 px-4 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">All-Inclusive Plans</h2>
+        <p class="text-gray-500 text-lg max-w-2xl mx-auto">All creative, marketing & business services included. Make unlimited requests with your monthly subscription.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        {allInclusive.map(({ name, price, period, description, features, cta, highlight }) => (
+          <div class={`rounded-2xl p-8 flex flex-col ${highlight ? 'bg-orange-500 text-white shadow-xl scale-105' : 'bg-gray-50 text-gray-800'}`}>
+            {highlight && <div class="text-sm font-bold uppercase tracking-widest mb-4 text-orange-100">Most Popular</div>}
+            <h3 class={`text-2xl font-bold mb-2 ${highlight ? 'text-white' : 'text-gray-900'}`}>{name}</h3>
+            <div class="mb-4">
+              <span class={`text-4xl font-extrabold ${highlight ? 'text-white' : 'text-gray-900'}`}>{price}</span>
+              <span class={`text-lg ${highlight ? 'text-orange-100' : 'text-gray-500'}`}>{period}</span>
+            </div>
+            <p class={`text-sm mb-6 ${highlight ? 'text-orange-100' : 'text-gray-500'}`}>{description}</p>
+            <ul class="space-y-2 mb-8 flex-grow">
+              {features.map((f) => (
+                <li class={`text-sm flex items-start gap-2 ${highlight ? 'text-white' : 'text-gray-600'}`}>
+                  <span class={`mt-0.5 font-bold ${highlight ? 'text-white' : 'text-orange-500'}`}>✓</span>
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <a href="/contact" class={`text-center font-bold px-6 py-3 rounded-full transition-colors ${highlight ? 'bg-white text-orange-500 hover:bg-orange-50' : 'bg-orange-500 text-white hover:bg-orange-600'}`}>{cta}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SINGLE SERVICE -->
+  <section class="py-20 px-4 bg-gray-50">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Single-Service Plans</h2>
+        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Need just one thing? Get exactly the help you need without paying for more than you use.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {singleService.map(({ name, price, desc }) => (
+          <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
+            <h3 class="text-xl font-bold mb-1 text-gray-900">{name}</h3>
+            <div class="text-orange-500 font-bold text-lg mb-3">{price}</div>
+            <p class="text-gray-500 text-sm leading-relaxed mb-4">{desc}</p>
+            <a href="/contact" class="text-orange-500 font-semibold text-sm hover:underline">Get Started →</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ NUDGE -->
+  <section class="py-16 px-4 bg-white text-center">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-2xl font-bold mb-3">Have Questions?</h2>
+      <p class="text-gray-500 mb-6">Check out our FAQ page or reach out and we'll get back to you quickly.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/faq" class="border border-gray-300 hover:border-orange-500 hover:text-orange-500 font-semibold px-6 py-3 rounded-full transition-colors">View FAQ</a>
+        <a href="/contact" class="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-full transition-colors">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>

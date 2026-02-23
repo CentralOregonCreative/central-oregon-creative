@@ -1,0 +1,111 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const services = [
+  {
+    title: 'Graphic Design',
+    icon: '🎨',
+    items: ['Marketing Collateral', 'Branding & Identity', 'Website Content', 'Digital & Print Ads', 'Product Sell Sheets', 'Flyers & Brochures', 'Infographics', 'Social Media Graphics', 'Presentation Design', 'Photo Editing', 'Illustration'],
+  },
+  {
+    title: 'Web Design & Config',
+    icon: '💻',
+    items: ['Landing Page Design', 'New Websites', 'Blog Setup', 'Domain / DNS Config', 'Hosting Setup & Config'],
+  },
+  {
+    title: 'WordPress Management',
+    icon: '🔧',
+    items: ['Platform & Plugin Updates', 'Add / Update Content', 'Plugin/App Install & Config', 'Website Forms', 'Blog Articles', 'Website Backups', 'Security Audit & Config'],
+  },
+  {
+    title: 'SEO',
+    icon: '🔍',
+    items: ['Website Optimization', 'Organic Search Analysis', 'SEO Audit', 'Content Optimization', 'Meta Titles & Descriptions', 'Local SEO', 'Competitor Analysis', 'Keyword Tracking', 'Analytics & Reporting', 'Google Tools'],
+  },
+  {
+    title: 'Social Media',
+    icon: '📱',
+    items: ['Social Campaign Mgmt', 'Scheduling', 'Image Design', 'Copywriting', 'Monthly Reporting'],
+  },
+  {
+    title: 'Email Marketing',
+    icon: '📧',
+    items: ['Marketing Email Design', 'Email Campaign Mgmt', 'Marketing Collateral', 'Email Drip Campaigns', 'Email List Management', 'Campaign Analytics', 'Email Graphics'],
+  },
+  {
+    title: 'Digital Advertising',
+    icon: '📣',
+    items: ['Ad Campaign Setup', 'Ad Copywriting', 'Audience Targeting', 'Remarketing', 'Search Engine Ads', 'Social Media Ads'],
+  },
+  {
+    title: 'Print Design',
+    icon: '🖨️',
+    items: ['Brochures & Flyers', 'Banners & Signs', 'Trade Show Booth', 'Postcards & Mailers', 'Swag & Apparel', 'Product Labels', 'Billboards', 'Print Ads'],
+  },
+  {
+    title: 'Ecommerce',
+    icon: '🛒',
+    items: ['Shopify', 'WooCommerce', 'BigCommerce', 'App / Plugin Setup', 'Store Setup & Config', 'Product Imports', 'Store Layout & Design', 'Payment Processing Setup', 'Ecommerce SEO', 'Image Formatting', 'Shipping Settings', 'Mobile Optimization'],
+  },
+  {
+    title: 'Lead Generation',
+    icon: '🎯',
+    items: ['Funnel Design', 'Landing Page Design', 'Lead Forms', 'CRM Management'],
+  },
+  {
+    title: 'Real Estate',
+    icon: '🏠',
+    items: ['IDX Platforms', 'Real Estate Website', 'Marketing Collateral', 'Real Estate CRM'],
+  },
+  {
+    title: 'Productivity Platforms',
+    icon: '⚙️',
+    items: ['Microsoft Office', 'Google Workspace', 'Apple'],
+  },
+];
+---
+
+<Layout title="Services" description="Full range of creative, marketing & business services for Central Oregon businesses including design, SEO, social media, web, print, and more.">
+
+  <!-- HERO -->
+  <section class="bg-gradient-to-br from-gray-900 to-gray-800 text-white py-20 px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Design, Marketing & Business Services</h1>
+      <p class="text-gray-300 text-lg mb-8">Below are just some of our services. All services are included in our All-Inclusive Plans.</p>
+      <a href="/plans" class="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 rounded-full transition-colors text-lg">View Our Plans</a>
+    </div>
+  </section>
+
+  <!-- SERVICES GRID -->
+  <section class="py-20 px-4 bg-white">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {services.map(({ title, icon, items }) => (
+        <div class="bg-gray-50 rounded-2xl p-6 hover:shadow-md transition-shadow">
+          <div class="text-4xl mb-3">{icon}</div>
+          <h2 class="text-xl font-bold mb-4 text-gray-900">{title}</h2>
+          <ul class="space-y-1">
+            {items.map((item) => (
+              <li class="text-gray-600 text-sm flex items-start gap-2">
+                <span class="text-orange-400 mt-0.5">✓</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 px-4 bg-orange-500 text-white text-center">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Get Started?</h2>
+      <p class="text-lg mb-8 text-orange-100">All services are included in our All-Inclusive Plans. Pick a plan and get access to everything.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/plans" class="bg-white text-orange-500 hover:bg-orange-50 font-bold px-8 py-4 rounded-full transition-colors text-lg">View Plans</a>
+        <a href="/contact" class="border border-white hover:bg-white hover:text-orange-500 text-white font-bold px-8 py-4 rounded-full transition-colors text-lg">Let's Meet</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
