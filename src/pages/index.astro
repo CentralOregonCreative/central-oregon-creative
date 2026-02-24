@@ -6,4 +6,80 @@ import Layout from '../layouts/Layout.astro';
 
   <!-- HERO -->
   <section class="bg-gradient-to-br from-gray-900 to-gray-800 text-white py-24 px-4">
-    <div class="max-w-
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+        Unlimited Creative Services for Your <span class="text-orange-400">Central Oregon Business</span>
+      </h1>
+      <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+        Say goodbye to hiring full-time employees, paying overpriced agencies, or rolling the dice on unreliable freelancers. All your creative, marketing & design needs — one fixed monthly price.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/plans" class="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 rounded-full transition-colors text-lg">View Our Plans</a>
+        <a href="/contact" class="border border-white hover:bg-white hover:text-gray-900 text-white font-semibold px-8 py-4 rounded-full transition-colors text-lg">Let's Meet</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="py-20 px-4 bg-white">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">A Game-Changer for Central Oregon Businesses</h2>
+        <p class="text-gray-600 text-lg leading-relaxed mb-6">
+          Central Oregon Creative's subscription-based services offer flexibility, efficiency, and access to expert talent. Instead of hiring a full-time designer, writer, or strategist, you pay a fixed monthly fee for a wide range of creative services.
+        </p>
+        <p class="text-gray-600 text-lg leading-relaxed mb-8">
+          Focus on your core business operations while we handle design, branding, content creation, and marketing campaigns.
+        </p>
+        <a href="/plans" class="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-full transition-colors inline-block">View Our Plans</a>
+      </div>
+      <div class="bg-gray-100 rounded-2xl p-10 text-center">
+        <div class="text-6xl mb-4">🎨</div>
+        <h3 class="text-xl font-bold mb-2">All Services Included</h3>
+        <p class="text-gray-600">Design, Marketing, SEO, Web, Social Media, Print, and more — all in one subscription.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="py-20 px-4 bg-gray-50">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">How Does It Work?</h2>
+      <p class="text-center text-gray-500 mb-12 text-lg">Get started in four simple steps.</p>
+      <div class="grid md:grid-cols-4 gap-8">
+        {[
+          { step: '1', title: 'Choose Your Plan', desc: 'Decide which plan fits your needs — from single-service to all-inclusive.' },
+          { step: '2', title: 'Visit the Plan Page', desc: 'Go to the plan you want and click the Buy Now button to subscribe.' },
+          { step: '3', title: 'Complete Checkout', desc: 'Follow the prompts to complete your subscription and provide your details.' },
+          { step: '4', title: 'Use the Client Portal', desc: 'Log in, submit requests, track progress, message us, and manage your subscription.' },
+        ].map(({ step, title, desc }) => (
+          <div class="bg-white rounded-2xl p-6 shadow-sm text-center">
+            <div class="w-12 h-12 bg-orange-500 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">{step}</div>
+            <h3 class="font-bold text-lg mb-2">{title}</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SNAPSHOT -->
+  <section class="py-20 px-4 bg-white">
+    <div class="max-w-6xl mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Everything You Need, All in One Place</h2>
+      <p class="text-gray-500 text-lg mb-12">Instant access to a full range of creative, marketing & business services.</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+        {['Graphic Design', 'Web Design', 'SEO', 'Social Media', 'Email Marketing', 'Print Design', 'Digital Advertising', 'Ecommerce'].map((service) => (
+          <div class="bg-gray-50 rounded-xl py-4 px-3 text-sm font-semibold text-gray-700 hover:bg-orange-50 hover:text-orange-600 transition-colors">
+            {service}
+          </div>
+        ))}
+      </div>
+      <a href="/services" class="text-orange-500 font-semibold hover:underline text-lg">View All Services →</a>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 px-4 bg-orange-500 text-white text-center">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="te
